@@ -1,10 +1,10 @@
-// App.jsx — Fully Responsive with Mobile-Optimized Navbar
+
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 
-// Lazy load icons
+
 const ArrowRight = lazy(() => import('lucide-react/dist/esm/icons/arrow-right'));
 const Rocket = lazy(() => import('lucide-react/dist/esm/icons/rocket'));
 const Sparkles = lazy(() => import('lucide-react/dist/esm/icons/sparkles'));
@@ -34,11 +34,10 @@ const Heart = lazy(() => import('lucide-react/dist/esm/icons/heart'));
 const UserCheck = lazy(() => import('lucide-react/dist/esm/icons/user-check'));
 const Star = lazy(() => import('lucide-react/dist/esm/icons/star'));
 
-// Lazy load components
+
 const CountUp = lazy(() => import("react-countup"));
 const { useInView } = lazy(() => import("react-intersection-observer"));
 
-// Critical styles
 const criticalStyles = `
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
   
@@ -58,7 +57,7 @@ const criticalStyles = `
   }
 `;
 
-// Loading component
+
 function LoadingSpinner() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-black to-slate-950">
@@ -69,7 +68,7 @@ function LoadingSpinner() {
   );
 }
 
-// Custom cursor (desktop only)
+
 function CustomCursor() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isVisible, setIsVisible] = useState(false);
@@ -106,7 +105,7 @@ function CustomCursor() {
   );
 }
 
-// ParticleBackground
+
 function ParticleBackground() {
   const [isLoaded, setIsLoaded] = useState(false);
   
@@ -147,7 +146,7 @@ function ParticleBackground() {
   );
 }
 
-// Animation variants
+
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
   visible: { 
@@ -157,7 +156,6 @@ const fadeUp = {
   }
 };
 
-// Mobile-Optimized Navbar
 function Navbar({ dark, setDark }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -178,7 +176,7 @@ function Navbar({ dark, setDark }) {
   }, []);
   
   useEffect(() => {
-    // Prevent body scroll when mobile menu is open
+  
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
     } else {
@@ -216,7 +214,6 @@ function Navbar({ dark, setDark }) {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
-            {/* Logo */}
             <motion.div
               whileHover={{ scale: 1.02 }}
               className="flex items-center gap-2"
@@ -234,7 +231,6 @@ function Navbar({ dark, setDark }) {
               </Suspense>
             </motion.div>
             
-            {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-6">
               {navItems.map((item) => (
                 <motion.div
@@ -297,7 +293,6 @@ function Navbar({ dark, setDark }) {
               </div>
             </div>
             
-            {/* Mobile Menu Button */}
             <div className="flex lg:hidden items-center gap-3">
               <motion.button
                 whileHover={{ scale: 1.05 }}
@@ -327,7 +322,7 @@ function Navbar({ dark, setDark }) {
         </div>
       </motion.nav>
       
-      {/* Mobile Menu Overlay */}
+    
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
@@ -472,7 +467,7 @@ function AnimatedStat({ value, label, icon: Icon, duration = 1.5 }) {
   );
 }
 
-// Main Teen Component
+
 function Teen() {
   const [fontsReady, setFontsReady] = useState(false);
   
@@ -832,7 +827,7 @@ function Teen() {
   );
 }
 
-// Company Component
+
 function Company() {
   return (
     <div className="pt-20 lg:pt-32 min-h-screen relative">
@@ -922,7 +917,6 @@ function Footer() {
   );
 }
 
-// Main App Component
 export default function App() {
   const [dark, setDark] = useState(true);
   const [isClient, setIsClient] = useState(false);
