@@ -36,7 +36,7 @@ const Star = lazy(() => import('lucide-react/dist/esm/icons/star'));
 
 
 const CountUp = lazy(() => import("react-countup"));
-const { useInView } = lazy(() => import("react-intersection-observer"));
+import { useInView } from "react-intersection-observer";
 
 const criticalStyles = `
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
@@ -827,45 +827,301 @@ function Teen() {
   );
 }
 
-
-function Company() {
+ function Company() {
   return (
-    <div className="pt-20 lg:pt-32 min-h-screen relative">
-      <Helmet>
-        <title>Hire Student Interns | Funngro</title>
-      </Helmet>
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-            For <span className="text-blue-400">Companies</span>
+    <div className="pt-28 min-h-screen relative overflow-hidden">
+      {/* FLOATING PARTICLES BACKGROUND */}
+      <div className="absolute inset-0 pointer-events-none">
+        {[...Array(35)].map((_, i) => (
+          <motion.span
+            key={i}
+            className="absolute w-1 h-1 rounded-full bg-green-400/40"
+            initial={{
+              x: Math.random() * window.innerWidth,
+              y: Math.random() * window.innerHeight,
+              opacity: 0,
+            }}
+            animate={{
+              y: ["0%", "-120%"],
+              opacity: [0, 1, 0],
+            }}
+            transition={{
+              duration: 14 + Math.random() * 10,
+              repeat: Infinity,
+              delay: Math.random() * 6,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* HERO SECTION */}
+      <div className="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+        {/* LEFT */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9 }}
+        >
+          <span className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-400 text-sm font-semibold mb-6">
+            FOR COMPANIES
+          </span>
+
+          <h1 className="text-5xl font-extrabold leading-tight mb-6">
+            Hire{" "}
+            <span className="relative text-sky-400">
+              Smart
+              <motion.span
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                className="absolute left-0 -bottom-2 h-[3px] w-full bg-sky-400 origin-left"
+              />
+            </span>
+            <br />
+            <span className="text-green-400">Talent</span>
           </h1>
-          <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-            Access India's largest pool of verified teen talent
-          </p>
-        </div>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.6 }}
+            className="text-gray-300 text-lg max-w-xl mb-10"
+          >
+            Access India's largest pool of verified teen talent for internships,
+            projects, and full-time roles.{" "}
+            <b>40% more cost-effective</b> than traditional hiring.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8 }}
+            className="flex flex-wrap gap-4 mb-14"
+          >
+            <button className="px-8 py-4 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 text-black font-bold shadow-lg">
+              Post Internship →
+            </button>
+
+            <button className="px-8 py-4 rounded-full border border-blue-400 text-blue-400 hover:bg-blue-400/10 transition">
+              Schedule Demo
+            </button>
+          </motion.div>
+
+          {/* STATS (ANIMATED COUNTS) */}
+          <div className="grid grid-cols-3 gap-6 max-w-xl">
+            {[
+              { value: 40, suffix: "%", label: "Cost Saving" },
+              { value: 24, suffix: "h", label: "Avg Hiring Time" },
+              { value: 4.8, suffix: "/5", label: "Satisfaction" },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1 + i * 0.2 }}
+                className="rounded-2xl bg-black/40 border border-white/10 p-5 text-center shadow-xl"
+              >
+                <p className="text-3xl font-extrabold text-sky-400">
+                  <CountUp
+                    end={item.value}
+                    duration={2.2}
+                    decimals={item.value === 4.8 ? 1 : 0}
+                  />
+                  {item.suffix}
+                </p>
+                <p className="text-sm text-gray-400 mt-1">{item.label}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* RIGHT CARD */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.5 }}
+          whileHover={{ scale: 1.03 }}
+          className="bg-gradient-to-br from-slate-900 to-black rounded-3xl p-8 border border-green-500/20 shadow-2xl"
+        >
+          <h3 className="text-2xl font-bold mb-6">
+            Why Companies Choose{" "}
+            <span className="text-green-400">Funngro</span>
+          </h3>
+
+          <ul className="space-y-4 text-gray-300">
+            {[
+              "AI-powered matching algorithm",
+              "Pre-vetted & skill-verified talent",
+              "Flexible engagement models",
+              "Real-time progress tracking",
+              "Dedicated success manager",
+            ].map((item, i) => (
+              <motion.li
+                key={i}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.6 + i * 0.15 }}
+                className="flex items-center gap-3"
+              >
+                <span className="w-6 h-6 rounded-full bg-green-400/20 flex items-center justify-center text-green-400">
+                  ✓
+                </span>
+                {item}
+              </motion.li>
+            ))}
+          </ul>
+
+          <button className="mt-8 w-full py-4 rounded-xl bg-blue-500/20 text-blue-400 font-semibold border border-blue-400/30 hover:bg-blue-500/30 transition">
+            Download Case Study
+          </button>
+        </motion.div>
       </div>
     </div>
   );
 }
 
-// Success Component
+
 function Success() {
   return (
-    <div className="pt-20 lg:pt-32 min-h-screen relative">
-      <Helmet>
-        <title>Success Stories | Funngro Teens</title>
-      </Helmet>
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-            Success <span className="text-green-400">Stories</span>
-          </h1>
-          <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-            Real stories from teens who transformed their careers
-          </p>
-        </div>
+    <div className="pt-28 min-h-screen relative overflow-hidden">
+      {/* FLOATING PARTICLES */}
+      <div className="absolute inset-0 pointer-events-none">
+        {[...Array(30)].map((_, i) => (
+          <motion.span
+            key={i}
+            className="absolute w-1 h-1 rounded-full bg-green-400/40"
+            initial={{
+              x: Math.random() * window.innerWidth,
+              y: Math.random() * window.innerHeight,
+              opacity: 0,
+            }}
+            animate={{
+              y: ["0%", "-100%"],
+              opacity: [0, 1, 0],
+            }}
+            transition={{
+              duration: 12 + Math.random() * 10,
+              repeat: Infinity,
+              delay: Math.random() * 5,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* HEADER */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="relative text-center mb-20"
+      >
+        <h1 className="text-5xl font-extrabold mb-4">
+          Real{" "}
+          <span className="text-green-400 relative">
+            Success
+            <motion.span
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.7, delay: 0.3 }}
+              className="absolute left-0 -bottom-2 h-[3px] w-full bg-green-400 origin-left"
+            />
+          </span>{" "}
+          Stories
+        </h1>
+
+        <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          See how teens across India are building real careers and earning while
+          learning with Funngro.
+        </p>
+      </motion.div>
+
+      {/* STATS */}
+      <div className="relative max-w-5xl mx-auto px-6 grid md:grid-cols-3 gap-8 mb-24">
+        {[
+          { value: 50000, suffix: "+", label: "Students Empowered" },
+          { value: 3000, suffix: "+", label: "Companies Hiring" },
+          { value: 4.8, suffix: "/5", label: "Average Rating" },
+        ].map((stat, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 + i * 0.2 }}
+            className="bg-black/40 border border-white/10 rounded-3xl p-8 text-center shadow-xl"
+          >
+            <p className="text-4xl font-extrabold text-sky-400">
+              <CountUp
+                end={stat.value}
+                duration={2.5}
+                decimals={stat.value === 4.8 ? 1 : 0}
+              />
+              {stat.suffix}
+            </p>
+            <p className="text-gray-400 mt-2">{stat.label}</p>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* SUCCESS CARDS */}
+      <div className="relative max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+        {[
+          {
+            name: "Rahul Verma",
+            role: "Web Developer",
+            earned: "₹45,000",
+            duration: "3 months",
+            quote: "From zero to hero! Landed a full-time job after my internship.",
+          },
+          {
+            name: "Sneha Joshi",
+            role: "UI/UX Designer",
+            earned: "₹32,000",
+            duration: "2 months",
+            quote:
+              "Funngro gave me real clients while I was still in college!",
+          },
+          {
+            name: "Arjun Singh",
+            role: "Digital Marketer",
+            earned: "₹28,000",
+            duration: "4 months",
+            quote:
+              "Paid my college fees with my first internship earnings.",
+          },
+        ].map((user, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: i * 0.2 }}
+            whileHover={{ scale: 1.04 }}
+            className="rounded-3xl bg-gradient-to-br from-slate-900 to-black border border-green-500/20 p-8 shadow-2xl"
+          >
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-14 h-14 rounded-full bg-green-400/20 flex items-center justify-center text-green-400 text-xl">
+                👤
+              </div>
+              <div>
+                <h4 className="font-bold text-lg">{user.name}</h4>
+                <p className="text-sm text-green-400">{user.role}</p>
+              </div>
+            </div>
+
+            <p className="text-gray-300 italic mb-6">
+              “{user.quote}”
+            </p>
+
+            <div className="flex justify-between text-sm text-gray-400">
+              <span>
+                Earned <b className="text-green-400">{user.earned}</b>
+              </span>
+              <span>
+                Duration <b>{user.duration}</b>
+              </span>
+            </div>
+          </motion.div>
+        ))}
       </div>
     </div>
   );
@@ -909,7 +1165,7 @@ function Footer() {
             ))}
           </div>
           <p className="text-gray-500 text-sm">
-            © 2025 Funngro Revamp • Fully Responsive Design
+            © 2025 Funngro Revamp 
           </p>
         </div>
       </div>
@@ -973,4 +1229,4 @@ export default function App() {
       </Router>
     </HelmetProvider>
   );
-}
+      }
